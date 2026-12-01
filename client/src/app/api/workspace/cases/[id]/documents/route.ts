@@ -171,6 +171,12 @@ export async function POST(
     }
     data = inserted.data;
   }
+  if (!data) {
+    return NextResponse.json(
+      { error: "Could not save the document" },
+      { status: 500 },
+    );
+  }
 
   const { count: remainingMissing } = await admin
     .from("documents")

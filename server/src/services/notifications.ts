@@ -264,7 +264,7 @@ const SLACK_EVENTS = new Set([
 
 async function postSlackForEvent(input: {
   userId: string;
-  caseId?: string;
+  caseId?: string | undefined;
   type: NotifyParams["type"];
   title: string;
   message: string;

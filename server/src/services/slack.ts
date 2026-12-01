@@ -234,16 +234,16 @@ export function isSlackConfigured() {
 export interface ChannelUpdateParams {
   title: string;
   message: string;
-  caseNumber?: string;
-  serviceType?: string;
-  event?: string;
+  caseNumber?: string | undefined;
+  serviceType?: string | undefined;
+  event?: string | undefined;
 }
 
 export async function sendChannelUpdate(
   params: ChannelUpdateParams,
 ): Promise<void> {
   if (env.DRY_RUN) {
-    logger.debug("DRY_RUN: sendChannelUpdate", params);
+    logger.debug("DRY_RUN: sendChannelUpdate", { ...params });
     return;
   }
 

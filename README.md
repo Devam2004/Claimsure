@@ -382,7 +382,7 @@ cd ai-server
 python -m eval.harness
 ```
 
-The evaluation harness covers routing, evidence gaps, citation validity, safety escalation, and unsupported-claim behavior. API examples are in `server/docs/` and `docs/`.
+The evaluation harness covers routing, evidence gaps, citation validity, safety escalation, and unsupported-claim behavior. API request examples are in `server/Claimsure.postman_collection.json` (import it into Postman).
 
 ## Screenshots
 

@@ -95,7 +95,7 @@ export async function uploadDocument(
     const replaceId =
       typeof (body as { replace_document_id?: unknown }).replace_document_id ===
       "string"
-        ? (body as { replace_document_id: string }).replace_document_id
+        ? (body as unknown as { replace_document_id: string }).replace_document_id
         : "";
 
     const document = replaceId
