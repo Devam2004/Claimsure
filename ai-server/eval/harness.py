@@ -1,7 +1,7 @@
 import os
 import sys
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 
 # Add root of ai-server to sys.path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
@@ -41,7 +41,7 @@ def run_evaluation_harness(output_file: str = "eval/results.json"):
     current_dir = os.path.dirname(os.path.abspath(__file__))
     res_path = os.path.join(current_dir, "results.json")
     payload = {
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "metrics": metrics,
         "cases_evaluated": len(batch_results),
         "details": [
